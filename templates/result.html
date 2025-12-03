@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card result">
+  <h2>Prediction Result</h2>
+  <p><strong>Transaction ID:</strong> {{ details.transaction_id }}</p>
+  <p><strong>Amount:</strong> ₹ {{ details.amount }}</p>
+  <p><strong>Payment Type:</strong> {{ details.payment_type }}</p>
+  <p><strong>Prediction:</strong>
+    {% if details.result == 'Fraud' %}
+      <span class="fraud">FRAUD</span>
+    {% else %}
+      <span class="safe">LEGITIMATE</span>
+    {% endif %}
+  </p>
+  <p><strong>Fraud probability (model):</strong> {{ details.probability }}</p>
+
+  <h3>Transaction Details</h3>
+  <ul>
+    <li>Sender old balance: {{ details.sender_old_balance }}</li>
+    <li>Sender new balance: {{ details.sender_new_balance }}</li>
+    <li>Receiver old balance: {{ details.receiver_old_balance }}</li>
+    <li>Receiver new balance: {{ details.receiver_new_balance }}</li>
+    <li>Transaction time: {{ details.transaction_time }}</li>
+    <li>Transaction frequency: {{ details.transaction_frequency }}</li>
+    <li>Geo mismatch: {{ details.geo_mismatch }}</li>
+    <li>Same bank: {{ details.same_bank }}</li>
+  </ul>
+
+  <a class="btn-receipt" href="{{ url_for('receipt', transaction_id=details.transaction_id, amount=details.amount, payment_type=details.payment_type, transaction_time=details.transaction_time, result=details.result, probability=details.probability) }}" target="_blank">Open Receipt</a>
+  <a class="btn-back" href="{{ url_for('predict') }}">Predict another</a>
+</div>
+{% endblock %}

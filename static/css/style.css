@@ -1,0 +1,157 @@
+/* static/css/style.css */
+
+
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f58a0 0%, #1aa0ff 100%);
+  color: #fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.container {
+  width: 100%;
+  max-width: 980px;
+  padding: 20px;
+}
+header { text-align:center; margin-bottom: 10px; }
+h1 { margin: 10px 0; font-size: 28px; letter-spacing: .5px; }
+.card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  max-width: 520px;
+  margin: 0 auto;
+  backdrop-filter: blur(6px);
+}
+.card h2 { margin-top:0; text-align:center; }
+.row { display:flex; flex-direction:column; margin-bottom:10px; }
+.row label { margin-bottom:6px; font-size:14px; color:#e9f5ff; }
+.row input, .row select {
+  padding:8px 10px; border-radius:6px; border: none; outline: none;
+  background: rgba(255,255,255,0.12); color: #fff;
+}
+.btn-predict {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg,#ff5f6d,#ffc371);
+  color: #222;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.btn-receipt, .btn-back {
+  display:inline-block;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius:6px;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  text-decoration:none;
+  margin-right:8px;
+}
+.result .fraud { color: #ffdddd; background: #8b0d0d; padding:4px 8px; border-radius:4px;}
+.result .safe { color: #0b3b0b; background: #bfffbf; padding:4px 8px; border-radius:4px;}
+.receipt button { padding:8px 12px; border-radius:6px; border:none; cursor:pointer; }
+footer { text-align:center; color: rgba(255,255,255,0.8); margin-top:14px; }
+
+
+/* ---------- START: improved select / option visibility ---------- */
+
+/* Select (closed) appearance */
+select#payment_type {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(180deg,#142536, #122033); /* dark select box */
+  color: #ffffff;           /* label in closed state white */
+  font-weight:600;
+  -webkit-appearance: none; /* nicer chevrons on some browsers */
+  appearance: none;
+  outline: none;
+}
+
+/* Make the dropdown arrow visible on dark background */
+select#payment_type::-ms-expand { display: block; color: #fff; }
+
+/* Options when dropdown opens:
+   white background and dark text so each option is clearly visible
+*/
+select#payment_type option {
+  background: #ffffff;   /* option background (white) */
+  color: #0b1a26;        /* dark text color for readability */
+  padding: 6px 8px;
+  font-weight:600;
+}
+
+/* Highlighted option (when hovered / selected in the open list)
+   Keep a strong blue so the selected item is clear.
+*/
+select#payment_type option:checked,
+select#payment_type option:hover {
+  background: #1e6fe0;   /* blue highlight */
+  color: #ffffff;
+}
+
+/* Provide a fixed max-height so the options list doesn't appear huge.
+   The browser still controls native dropdown UI, but this helps in some UAs.
+*/
+select#payment_type {
+  max-height: 48px;
+}
+
+/* If you earlier forced a large height for select, remove it.
+   Ensure there is NO 'size' attribute on the <select> tag.
+*/
+
+/* Inputs styling to ensure placeholders visible */
+input[type="text"], input[type="number"], input[type="datetime-local"], select {
+  background: rgba(255,255,255,0.03);
+  color: #eaf6ff; /* slightly bright text */
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Placeholder color (for modern browsers) */
+input::placeholder, input::-webkit-input-placeholder {
+  color: rgba(234,246,255,0.35);
+}
+
+/* ---------- END ---------- */
+/* ---------- UNIVERSAL SELECT STYLE (Payment Type + Card Type) ---------- */
+
+select#payment_type,
+select#card_scheme {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid rgba(81, 46, 221, 0.08);
+  background: linear-gradient(180deg,#142536, #122033); 
+  color: #ffffff;
+  font-weight:600;
+  appearance: none;
+  outline: none;
+}
+
+select#payment_type option,
+select#card_scheme option {
+  background: #ffffff;   /* white background for dropdown list */
+  color: #0b1a26;        /* dark readable text */
+  padding: 6px 8px;
+  font-weight:600;
+}
+
+/* highlight selection */
+select#payment_type option:hover,
+select#card_scheme option:hover,
+select#payment_type option:checked,
+select#card_scheme option:checked {
+  background: #1e6fe0;
+  color: #ffffff;
+}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card receipt">
+  <h2>Transaction Receipt</h2>
+  <p><strong>Transaction ID:</strong> {{ details.transaction_id }}</p>
+  <p><strong>Amount:</strong> ₹ {{ details.amount }}</p>
+  <p><strong>Payment Type:</strong> {{ details.payment_type }}</p>
+  <p><strong>Time:</strong> {{ details.transaction_time }}</p>
+  <p><strong>Result:</strong> {{ details.result }}</p>
+  <p><strong>Model Probability:</strong> {{ details.probability }}</p>
+  <hr>
+  <p>Thank you for using the Fraud Detection demo.</p>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+{% endblock %}
